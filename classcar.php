@@ -1,11 +1,12 @@
 <?php
+namespace Vehicles;
 class Car
 {
     // property declaration
     public $engine;
     public $body;
     public $wheels;
-    public $model;
+    protected $model;
     public $isMoving;
 
     // constructor declaration
@@ -21,6 +22,11 @@ class Car
     public function message()
     {
         return "My car is a " . $this->model . " with a " . $this->engine . " engine, " . $this->wheels . " wheels, and a " . $this->body . " body." . ($this->isMoving ? " It is currently moving." : " It is currently stationary.");
+    }
+
+    public function getModel()
+    {
+        return $this->model;
     }
 
     public function startMoving()
@@ -54,6 +60,20 @@ class Car
         return "The {$this->model} has {$this->wheels} wheels.";
     }
 }
+class GermanCar extends Car
+{
+    protected $countryOfOrigin = "Germany";
+
+    public function __construct($model, $engine, $wheels, $body)
+    {
+        parent::__construct($model, $engine, $wheels, $body);
+    }
+
+    public function message()
+    {
+        return "My German car is a " . $this->model . " with a " . $this->engine . " engine, " . $this->wheels . " wheels, and a " . $this->body . " body." . ($this->isMoving ? " It is currently moving." : " It is currently stationary.");
+    }
+}
 
 $Toyota = new Car("Toyota Camry", "Toyota Camry", 4, "sedan");
 echo $Toyota->message();
@@ -61,3 +81,5 @@ echo $Toyota->startMoving();
 echo $Toyota->stopMoving();
 echo $Toyota->getWheels();
 echo $Toyota->turn('left');
+echo $Toyota->getModel();
+?>
